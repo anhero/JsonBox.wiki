@@ -18,3 +18,4 @@ The library wasn't designed with multi-threading in mind.
 
 For information on how to build the library, go [here](https://github.com/anhero/JsonBox/wiki/How-to-Build).
 
+For information on how to use the library, go [here](https://github.com/anhero/JsonBox/wiki/How-to-Use).
