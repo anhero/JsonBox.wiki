@@ -1,3 +1,7 @@
+JsonBox is really easy to build because its only dependency is the STL. Any compiler that supports the C++03 standards should be able to compile JsonBox with ease.
+
+To make things great, there is a Vusial Studio 2010 solution, an XCode project (for iOS) and a Makefile ready to be used.
+
 ## Windows
 Use the Visual Studio 2010 solution found in ide/VS2010/JsonBox. All the library requires is a C++ compiler and the STL.
 
