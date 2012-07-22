@@ -28,18 +28,27 @@ Let's write some code to generate the following JSON:
 
 We could write this code:
 
-    JsonBox::Value root;
+    #include <iostream>
+    #include <JsonBox.h>
     
-    root["menu"]["id"] = JsonBox::Value("file");
-    root["menu"]["value"] = JsonBox::Value("File");
-    root["menu"]["popup"]["menuitem"][2]["value"] = JsonBox::Value("Close");
-    root["menu"]["popup"]["menuitem"][2]["onclick"] = JsonBox::Value("CloseDoc()");
-    root["menu"]["popup"]["menuitem"][1]["value"] = JsonBox::Value("Open");
-    root["menu"]["popup"]["menuitem"][1]["onclick"] = JsonBox::Value("OpenDoc()");
-    root["menu"]["popup"]["menuitem"][size_t(0)]["value"] = JsonBox::Value("New");
-    root["menu"]["popup"]["menuitem"][size_t(0)]["onclick"] = JsonBox::Value("CreateNewDoc()");
-	
-    std::cout << root;
+    using namespace JsonBox;
+    
+    int main(int argc, char **argv) {
+        Value root;
+    
+        root["menu"]["id"] = Value("file");
+        root["menu"]["value"] = Value("File");
+        root["menu"]["popup"]["menuitem"][2]["value"] = Value("Close");
+        root["menu"]["popup"]["menuitem"][2]["onclick"] = Value("CloseDoc()");
+        root["menu"]["popup"]["menuitem"][1]["value"] = Value("Open");
+        root["menu"]["popup"]["menuitem"][1]["onclick"] = Value("OpenDoc()");
+        root["menu"]["popup"]["menuitem"][size_t(0)]["value"] = Value("New");
+        root["menu"]["popup"]["menuitem"][size_t(0)]["onclick"] = Value("CreateNewDoc()");
+        
+        std::cout << root;
+        
+        return 0;
+    }
 
 If you look at the output, you'll notice the "value" member is not at the same place. This is because Objects are actually a `std::map<std::string, JsonBox::Value>`, so the order of the values depends on the sorting of the map (pretty much in alphabetical order for strings).
 
