@@ -32,10 +32,10 @@ We could write this code:
     
     root["menu"]["id"] = JsonBox::Value("file");
     root["menu"]["value"] = JsonBox::Value("File");
-    root["menu"]["popup"]["menuitem"][size_t(2)]["value"] = JsonBox::Value("Close");
-    root["menu"]["popup"]["menuitem"][size_t(2)]["onclick"] = JsonBox::Value("CloseDoc()");
-    root["menu"]["popup"]["menuitem"][size_t(1)]["value"] = JsonBox::Value("Open");
-    root["menu"]["popup"]["menuitem"][size_t(1)]["onclick"] = JsonBox::Value("OpenDoc()");
+    root["menu"]["popup"]["menuitem"][2]["value"] = JsonBox::Value("Close");
+    root["menu"]["popup"]["menuitem"][2]["onclick"] = JsonBox::Value("CloseDoc()");
+    root["menu"]["popup"]["menuitem"][1]["value"] = JsonBox::Value("Open");
+    root["menu"]["popup"]["menuitem"][1]["onclick"] = JsonBox::Value("OpenDoc()");
     root["menu"]["popup"]["menuitem"][size_t(0)]["value"] = JsonBox::Value("New");
     root["menu"]["popup"]["menuitem"][size_t(0)]["onclick"] = JsonBox::Value("CreateNewDoc()");
 	
