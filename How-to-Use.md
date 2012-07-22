@@ -53,3 +53,16 @@ We could write this code:
 If you look at the output, you'll notice the "value" member is not at the same place. This is because Objects are actually a `std::map<std::string, JsonBox::Value>`, so the order of the values depends on the sorting of the map (pretty much in alphabetical order for strings).
 
 By the way, the reason why it's size_t(0) instead of simply 0 is because of an ambiguity with the other [] operator overloads for the `std::string` and the `const char *`.
+
+## Reading a JSON file
+Reading data from a JSON file is very simple. Let's say we have a file named "test.json" containing the following JSON:
+
+    {
+        "employees" : [
+            { "firstName" : "Angela", "lastName" : "Anaconda" },
+            { "firstName" : "Robert", "lastName" : "Paulson" },
+            { "firstName" : "Colin", "lastName" : "Mochrie" }
+        ]
+    }
+
+To load a JSON value from a file, you use the `loadFromFile("test.json")` member function.
